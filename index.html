@@ -60,7 +60,7 @@ dialog::backdrop{background:#21110db0}
 .dialog-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .dialog-actions{position:sticky;bottom:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:12px;border-radius:10px}
-.hidden,[hidden]{display:none!important}
+.order-summary{margin-top:18px;padding:14px;border-radius:12px;background:var(--paper)}.order-summary h3{margin:0}.order-summary ul{padding-left:20px;margin:9px 0}.order-summary li{margin-bottom:5px}.order-summary .total{border:0}.hidden,[hidden]{display:none!important}
 @media(max-width:650px){.checkout{grid-template-columns:1fr}.hero{min-height:235px}.intro{padding:18px 0}}
 </style>
 </head>
@@ -75,7 +75,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:
 <div class="filters" id="filters" aria-label="Categorias"></div>
 <div id="menu"></div>
 </section>
-<section class="checkout" id="pedido"><div class="panel"><h2>Itens adicionados</h2><div id="cart"></div><a href="#cardapio">+ Adicionar mais itens</a><div class="total"><span>Subtotal</span><strong id="total">R$ 0,00</strong></div><p class="help">Taxa de entrega a confirmar.</p></div><div class="panel"><h2>Finalizar pedido</h2><form id="form"><div class="fields"><div class="full"><label for="modalidade">Como você quer receber?</label><select id="modalidade"><option>Entrega</option><option>Retirada</option></select></div><div><label for="nome">Nome *</label><input id="nome" required maxlength="80" autocomplete="name"></div><div><label for="telefone">Telefone *</label><input id="telefone" required inputmode="tel" maxlength="20" autocomplete="tel"></div><div class="full"><label for="endereco">Rua e número *</label><input id="endereco" required maxlength="150" autocomplete="street-address"></div><div><label for="bairro">Bairro *</label><input id="bairro" required maxlength="80"></div><div><label for="referencia">Complemento / referência</label><input id="referencia" maxlength="120"></div><div class="full"><label for="pagamento">Forma de pagamento *</label><select id="pagamento" required><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></div><div class="full"><label for="observacoes">Observações</label><textarea id="observacoes" rows="2" maxlength="300" placeholder="Ex.: troco para R$ 50,00"></textarea></div></div><button class="cta submit" type="submit">Revisar pedido</button><p class="help">Confira a mensagem antes de abrir o WhatsApp.</p></form></div></section>
+<section class="checkout" id="pedido"><div class="panel"><h2>Itens adicionados</h2><div id="cart"></div><a href="#cardapio">+ Adicionar mais itens</a><div class="total"><span>Subtotal</span><strong id="total">R$ 0,00</strong></div><p class="help">Taxa de entrega a confirmar.</p></div><div class="panel"><h2>Finalizar pedido</h2><form id="form"><div class="fields"><div class="full"><label for="modalidade">Como você quer receber?</label><select id="modalidade"><option>Entrega</option><option>Retirada</option></select></div><div><label for="nome">Nome *</label><input id="nome" required maxlength="80" autocomplete="name"></div><div><label for="telefone">Telefone *</label><input id="telefone" type="tel" required inputmode="tel" maxlength="20" autocomplete="tel"></div><div class="full"><label for="endereco">Rua e número *</label><input id="endereco" required maxlength="150" autocomplete="street-address"></div><div><label for="bairro">Bairro *</label><input id="bairro" required maxlength="80"></div><div><label for="referencia">Complemento / referência</label><input id="referencia" maxlength="120"></div><div class="full"><label for="pagamento">Forma de pagamento *</label><select id="pagamento" required><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div><div class="full" id="cash" hidden><label for="troco">Troco para quanto? (opcional)</label><input id="troco" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Ex.: 100,00"><p class="help">Deixe em branco se for pagar o valor exato.</p></div><div class="full"><label for="observacoes">Observações</label><textarea id="observacoes" rows="2" maxlength="300"></textarea></div></div><div class="order-summary"><h3>Resumo do pedido</h3><ul id="selected-items"></ul><p id="payment-summary" class="help"></p><p id="delivery-summary" class="help"></p><div class="total"><span id="final-label">Total dos itens</span><strong id="final-total"></strong></div></div><button class="cta submit" type="submit">Enviar pedido pelo WhatsApp ↗</button><p class="help">O pagamento é combinado com a pizzaria pelo WhatsApp. Você confirma o envio no aplicativo.</p></form></div></section>
 </main>
 <div class="dock"><nav aria-label="Navegação"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a class="cta" href="#pedido" id="bag">Sacola</a></nav></div>
 <dialog id="details" aria-labelledby="product-title">
@@ -92,8 +92,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:
 </div>
 <div class="dialog-actions"><div class="qty"><button type="button" id="minus" aria-label="Diminuir quantidade">−</button><output id="quantity">1</output><button type="button" id="plus" aria-label="Aumentar quantidade">+</button></div><button class="cta" type="submit" id="add">Adicionar</button></div>
 </form></dialog>
-<dialog id="preview" aria-labelledby="review-title"><div class="dialog-body"><div class="dialog-title"><h2 id="review-title">Confira seu pedido de teste</h2><button type="button" class="pill" id="close-review" aria-label="Fechar resumo">×</button></div><pre id="message"></pre><a id="share" class="cta" target="_blank" rel="noopener">Abrir no WhatsApp ↗</a></div></dialog>
 <script>
+const whatsappLoja = ""; // Preencher com DDI, DDD e número da pizzaria quando sair da demonstração.
 const byId = id => document.getElementById(id);
 const money = value => value.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
 const photo = id => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=650&q=80";
@@ -174,6 +174,7 @@ function renderCart() {
   byId("total").textContent = money(subtotal());
   byId("bag").textContent = count ? "Sacola (" + count + ") · " + money(subtotal()) : "Sacola";
   document.querySelector(".submit").disabled = !count;
+  renderOrderSummary();
 }
 
 document.addEventListener("click", event => {
@@ -200,7 +201,6 @@ byId("crust").addEventListener("change", updateProductPrice);
 byId("minus").onclick = () => { quantity -= 1; updateProductPrice(); };
 byId("plus").onclick = () => { quantity += 1; updateProductPrice(); };
 byId("close-product").onclick = () => byId("details").close();
-byId("close-review").onclick = () => byId("preview").close();
 let nextKey = 1;
 byId("product-form").onsubmit = event => {
   event.preventDefault();
@@ -221,6 +221,35 @@ byId("product-form").onsubmit = event => {
   byId("details").close();
 };
 
+function renderOrderSummary() {
+  const list = byId("selected-items");
+  list.replaceChildren();
+  for (const line of cart.values()) {
+    const item = document.createElement("li");
+    item.textContent = line.quantity + "× " + line.name + " (" + line.description + ") · " + money(line.price * line.quantity);
+    list.append(item);
+  }
+  if (!cart.size) {
+    const item = document.createElement("li");
+    item.textContent = "Nenhum item selecionado.";
+    list.append(item);
+  }
+  const delivery = byId("modalidade").value === "Entrega";
+  const payment = byId("pagamento").value;
+  const cash = payment === "Dinheiro";
+  const change = byId("troco");
+  byId("cash").hidden = !cash;
+  change.disabled = !cash;
+  change.min = Math.max(0.01, subtotal()).toFixed(2);
+  byId("delivery-summary").textContent = delivery ? "Entrega · taxa a confirmar pela pizzaria" : "Retirada · sem taxa de entrega";
+  byId("payment-summary").textContent = "Pagamento: " + (payment || "selecione uma forma") +
+    (cash && change.value ? " · Troco para " + money(change.valueAsNumber) : "");
+  byId("final-label").textContent = delivery ? "Total dos itens" : "Total a pagar";
+  byId("final-total").textContent = money(subtotal());
+}
+byId("pagamento").addEventListener("change", renderOrderSummary);
+byId("troco").addEventListener("input", renderOrderSummary);
+
 byId("modalidade").onchange = event => {
   const delivery = event.target.value === "Entrega";
   for (const id of ["endereco","bairro","referencia"]) {
@@ -228,6 +257,7 @@ byId("modalidade").onchange = event => {
     field.parentElement.hidden = !delivery;
     field.required = delivery && id !== "referencia";
   }
+  renderOrderSummary();
 };
 byId("form").onsubmit = event => {
   event.preventDefault();
@@ -235,15 +265,14 @@ byId("form").onsubmit = event => {
   const value = id => byId(id).value.trim();
   const items = [...cart.values()].map(line => "• " + line.quantity + "× " + line.name + " (" + line.description + ") — " + money(line.price * line.quantity));
   const delivery = value("modalidade") === "Entrega";
-  const message = ["*Pedido de teste — Forno da Vila*", ...items, "", "*Subtotal:* " + money(subtotal()),
+  const message = ["*Pedido de teste — Forno da Vila*", ...items, "", (delivery ? "*Total dos itens:* " : "*Total a pagar:* ") + money(subtotal()),
     "*Modalidade:* " + value("modalidade"),
     ...(delivery ? ["*Endereço:* " + value("endereco") + " · " + value("bairro"),
       "*Complemento:* " + (value("referencia") || "—"), "Taxa de entrega a confirmar."] : []),
     "*Cliente:* " + value("nome"), "*Telefone:* " + value("telefone"), "*Pagamento:* " + value("pagamento"),
+    ...(value("pagamento") === "Dinheiro" ? ["*Troco:* " + (value("troco") ? "para " + money(byId("troco").valueAsNumber) : "sem troco")] : []),
     "*Observações:* " + (value("observacoes") || "—")].join("\n");
-  byId("message").textContent = message;
-  byId("share").href = "https://wa.me/?text=" + encodeURIComponent(message);
-  byId("preview").showModal();
+  window.location.href = "https://wa.me/" + whatsappLoja + "?text=" + encodeURIComponent(message);
 };
 renderMenu();
 renderCart();
