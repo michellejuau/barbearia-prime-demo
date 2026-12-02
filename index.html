@@ -1,66 +1,252 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#211611"><title>Forno da Vila | Cardápio digital</title><style>
-:root{--bg:#211611;--panel:#30211b;--line:#604437;--lime:#ffba76;--txt:#f4f5ed;--muted:#a8b9af}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,Arial}button,input,select,textarea{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:5;background:#0c1514ed;border-bottom:1px solid var(--line)}.wrap{max-width:1100px;margin:auto;padding:0 20px}.nav{display:flex;justify-content:space-between;align-items:center;min-height:75px;gap:12px}.logo{font-weight:900;font-size:23px;letter-spacing:-1px}.logo span{color:var(--lime)}.pill{border:1px solid var(--line);border-radius:30px;padding:9px 14px;background:var(--panel);color:var(--txt)}.hero{padding:65px 0 48px;display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center}.eyebrow{color:var(--lime);font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.03;letter-spacing:-2px;margin:12px 0}.hero p{color:var(--muted);max-width:540px}.cta{background:var(--lime);border:0;border-radius:10px;color:#13201a;font-weight:850;padding:14px 20px;text-decoration:none;display:inline-block}.hero-art{background:radial-gradient(circle at 40% 40%,#557746,#1b3028 60%,#13211c);min-height:260px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:100px;border:1px solid var(--line)}.note{background:#25311f;border:1px solid #596a38;border-radius:10px;padding:12px 16px;color:#e5eab9;margin-bottom:24px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0}.sectionhead h2{font-size:30px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filter{background:var(--panel);border:1px solid var(--line);border-radius:20px;color:var(--txt);padding:9px 16px}.filter.active{background:var(--lime);color:#14201a}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.photo{height:145px;display:grid;place-items:center;font-size:70px;background:linear-gradient(135deg,#304a3e,#192c27)}.item-body{padding:16px}.item small{color:var(--muted)}.item h3{margin:4px 0;font-size:19px}.price{font-size:23px;font-weight:850;color:var(--lime);margin:10px 0}.item button{width:100%;border:1px solid var(--lime);color:var(--lime);background:transparent;border-radius:9px;padding:10px;font-weight:700}.checkout{margin:55px 0;display:grid;grid-template-columns:1fr 1.15fr;gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px}.panel h2{margin-top:0}.cartrow{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}.cartrow small{color:var(--muted)}.qty{display:flex;gap:8px;align-items:center}.qty button{border:1px solid var(--line);background:#23362e;color:white;border-radius:7px;width:30px;height:30px}.total{display:flex;justify-content:space-between;font-size:22px;font-weight:850;margin-top:20px}.total strong{color:var(--lime)}label{display:block;margin:12px 0 5px;font-weight:650;font-size:13px}input,select,textarea{width:100%;background:#0e1a16;color:white;border:1px solid #476056;border-radius:9px;padding:12px;outline-color:var(--lime)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.submit{width:100%;margin-top:18px}.help{color:var(--muted);font-size:12px}.empty{color:var(--muted)}footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.modal{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:20;padding:20px}.modal .panel{max-width:460px;width:100%}.modal h2{margin:0 0 10px}.modal button{width:100%;margin-top:10px}.hidden{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1813;padding:12px;border-radius:10px;max-height:280px;overflow:auto}@media(max-width:760px){.hero,.checkout{grid-template-columns:1fr}.hero-art{min-height:170px;font-size:70px}.grid{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.full{grid-column:auto}}@media(max-width:440px){.grid{grid-template-columns:1fr}.hero{padding-top:35px}}
-.sizes{display:grid;gap:8px}.item-body p{color:var(--muted);min-height:3em}.sizes button:hover{filter:brightness(1.14)}.hero-art{background:radial-gradient(circle,#a34d25,#482317 70%)}
-</style></head><body>
-<header><div class="wrap nav"><div class="logo">FORNO<span> DA VILA</span></div><button class="pill" onclick="document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">🛒 Carrinho <span id="count">0</span></button></div></header>
-<main class="wrap"><section class="hero"><div><div class="eyebrow">CARDÁPIO DIGITAL</div><h1>Pizza quentinha, <span style="color:var(--lime)">do forno à sua mesa.</span></h1><p>Escolha o sabor e o tamanho da sua pizza. Monte o pedido para entrega ou retirada.</p><a href="#produtos" class="cta">VER CARDÁPIO ↓</a></div><div class="hero-art" aria-hidden="true">🍕</div></section>
-<div class="note">Cardápio demonstrativo. Sabores e preços ilustrativos. Você pode visualizar o pedido antes de compartilhá-lo.</div>
-<section id="produtos"><div class="sectionhead"><h2>Cardápio</h2><span style="color:var(--muted)">Escolha e adicione ao carrinho</span></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
-<section class="checkout" id="pedido"><div class="panel"><h2>🛒 Seu carrinho</h2><div id="cart"></div><div class="total"><span>Subtotal</span><strong id="total">R$ 0,00</strong></div><p class="help">Taxa de entrega e disponibilidade serão confirmadas pela loja.</p></div><div class="panel"><h2>Finalizar pedido</h2><form id="form"><div class="fields"><div class="full"><label for="modalidade">Como você quer receber?</label><select id="modalidade"><option>Entrega</option><option>Retirada</option></select></div><div><label for="nome">Nome *</label><input id="nome" required maxlength="80" autocomplete="name"></div><div><label for="telefone">Telefone *</label><input id="telefone" required inputmode="tel" maxlength="20" autocomplete="tel"></div><div class="full"><label for="endereco">Rua e número *</label><input id="endereco" required maxlength="150" autocomplete="street-address"></div><div><label for="bairro">Bairro *</label><input id="bairro" required maxlength="80"></div><div><label for="referencia">Complemento / referência</label><input id="referencia" maxlength="120"></div><div class="full"><label for="pagamento">Forma de pagamento *</label><select id="pagamento" required><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></div><div class="full"><label for="observacoes">Observações</label><textarea id="observacoes" rows="2" maxlength="300" placeholder="Ex.: troco para R$ 50,00"></textarea></div></div><button class="cta submit" type="submit">REVISAR PEDIDO</button><p class="help">Confira a mensagem antes de abrir o WhatsApp.</p></form></div></section></main>
-<footer><div class="wrap">Pizzaria Forno da Vila • Cardápio demonstrativo</div></footer>
-<div id="preview" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="preview-title"><div class="panel"><h2 id="preview-title">Confira seu pedido de teste</h2><p>Você pode copiar a mensagem ou escolher um contato no WhatsApp.</p><a id="share" class="cta" target="_blank" rel="noopener">Abrir no WhatsApp ↗</a><pre id="previewText"></pre><button class="cta" id="copy">Copiar mensagem</button><button class="pill" id="closePreview">Fechar</button></div></div>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9f3">
+<title>Forno da Vila | Cardápio digital</title>
+<style>
+:root{--ink:#2c1d17;--muted:#69584e;--rust:#a33722;--paper:#fff9f3;--line:#ecdcd0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{outline-offset:3px}
+button{cursor:pointer}
+a{color:var(--rust)}
+img{display:block;width:100%;object-fit:cover;background:#eacdb7}
+main{max-width:840px;margin:auto;padding:0 18px 110px}
+.hero{min-height:290px;display:grid;align-content:end;padding:28px max(22px,calc((100vw - 804px)/2));color:white;background:linear-gradient(90deg,#241209ed,#24120940),url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1400&q=85') center/cover,#532b1e}
+.hero h1{font:700 clamp(46px,9vw,82px)/.95 Georgia,serif;margin:8px 0 14px;letter-spacing:-.055em}
+.hero p{margin:0;color:#ffe0cb}
+.intro{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.intro p,.help,.meta,.item p,.empty{color:var(--muted);margin:4px 0}
+.intro strong{font-size:19px}
+.highlight{display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:left;padding:0;border:0;border-radius:20px;overflow:hidden;background:#512719;color:#fff}
+.highlight span{display:grid;align-content:center;gap:6px;padding:22px}
+.highlight strong{font:700 clamp(26px,5vw,44px)/1 Georgia,serif}
+.highlight img{height:100%;min-height:152px}
+.highlight small{color:#ffcfad}
+#cardapio,#pedido{scroll-margin-top:12px}
+.menuhead{margin:34px 0 10px}
+.menuhead h2{margin:0;font:700 34px Georgia,serif}
+.filters{display:flex;gap:8px;margin:14px 0;overflow:auto;padding:4px}
+.filter,.pill,.qty button{border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:9px 13px;white-space:nowrap}
+.filter[aria-pressed=true]{background:#f5dece;border-color:#c97558}
+.item{display:grid;grid-template-columns:minmax(0,1fr) clamp(94px,25vw,134px);gap:16px;width:100%;text-align:left;align-items:center;border:0;border-bottom:1px solid var(--line);padding:17px 0;background:transparent;color:inherit}
+.item img{height:clamp(92px,24vw,126px);border-radius:14px}
+.item strong{font-size:19px}
+.price{display:block;color:var(--rust);font-weight:750;margin-top:6px}
+.checkout{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:32px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{margin:0 0 14px}
+.cartrow,.total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cartrow small{display:block;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{min-width:40px;padding:7px}
+.fields{display:grid;gap:8px}
+label{display:block;font-weight:650;margin:5px 0}
+input,select,textarea{width:100%;border:1px solid #d5bdae;border-radius:10px;padding:10px;background:white;color:inherit}
+.cta{display:inline-block;padding:12px 15px;border:0;border-radius:12px;background:var(--rust);color:white;font-weight:750;text-decoration:none}
+.submit{margin-top:12px;width:100%}
+.cta:disabled{opacity:.55}
+.dock{position:fixed;bottom:0;left:0;right:0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:#fffdf9;border-top:1px solid var(--line);z-index:2}
+.dock nav{max-width:804px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dock nav>a:not(.cta){font-weight:700;text-decoration:none}
+dialog{color:var(--ink);background:white;border:0;border-radius:22px;padding:0;width:min(540px,calc(100% - 24px));max-height:90dvh}
+dialog::backdrop{background:#21110db0}
+.dialog-body{padding:18px}
+.dialog-body h2{margin:0 0 10px}
+.dialog-body img{height:180px;border-radius:14px;margin:12px 0}
+.dialog-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dialog-actions{position:sticky;bottom:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:12px;border-radius:10px}
+.hidden,[hidden]{display:none!important}
+@media(max-width:650px){.checkout{grid-template-columns:1fr}.hero{min-height:235px}.intro{padding:18px 0}}
+</style>
+</head>
+<body>
+<header class="hero" id="inicio"><h1>Forno da Vila</h1><p>Pizzaria delivery · Caratinga</p></header>
+<main>
+<section class="intro"><div><strong>Entrega ou retirada</strong><p>Cardápio demonstrativo · preços ilustrativos</p></div></section>
+<button class="highlight" type="button" data-product="combo"><span><small>Combo em destaque</small><strong>Combo da Vila</strong>Pizza média + refrigerante · R$ 59,90</span><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt=""></button>
+<section id="cardapio">
+<div class="menuhead"><h2>Cardápio</h2></div>
+<label for="busca">Buscar no cardápio</label><input id="busca" type="search" placeholder="Ex.: grande ou calabresa">
+<div class="filters" id="filters" aria-label="Categorias"></div>
+<div id="menu"></div>
+</section>
+<section class="checkout" id="pedido"><div class="panel"><h2>Itens adicionados</h2><div id="cart"></div><a href="#cardapio">+ Adicionar mais itens</a><div class="total"><span>Subtotal</span><strong id="total">R$ 0,00</strong></div><p class="help">Taxa de entrega a confirmar.</p></div><div class="panel"><h2>Finalizar pedido</h2><form id="form"><div class="fields"><div class="full"><label for="modalidade">Como você quer receber?</label><select id="modalidade"><option>Entrega</option><option>Retirada</option></select></div><div><label for="nome">Nome *</label><input id="nome" required maxlength="80" autocomplete="name"></div><div><label for="telefone">Telefone *</label><input id="telefone" required inputmode="tel" maxlength="20" autocomplete="tel"></div><div class="full"><label for="endereco">Rua e número *</label><input id="endereco" required maxlength="150" autocomplete="street-address"></div><div><label for="bairro">Bairro *</label><input id="bairro" required maxlength="80"></div><div><label for="referencia">Complemento / referência</label><input id="referencia" maxlength="120"></div><div class="full"><label for="pagamento">Forma de pagamento *</label><select id="pagamento" required><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></div><div class="full"><label for="observacoes">Observações</label><textarea id="observacoes" rows="2" maxlength="300" placeholder="Ex.: troco para R$ 50,00"></textarea></div></div><button class="cta submit" type="submit">Revisar pedido</button><p class="help">Confira a mensagem antes de abrir o WhatsApp.</p></form></div></section>
+</main>
+<div class="dock"><nav aria-label="Navegação"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a class="cta" href="#pedido" id="bag">Sacola</a></nav></div>
+<dialog id="details" aria-labelledby="product-title">
+<form id="product-form">
+<div class="dialog-body">
+<div class="dialog-title"><h2 id="product-title"></h2><button type="button" class="pill" id="close-product" aria-label="Fechar detalhes">×</button></div>
+<img id="product-photo" alt="">
+<p class="meta" id="product-meta"></p>
+<div id="options">
+<label for="flavor">Sabor</label><select id="flavor" required></select>
+<div id="half-field"><label for="half">Segundo sabor (opcional)</label><select id="half"></select></div>
+<label for="crust">Borda</label><select id="crust"><option value="0">Tradicional</option><option value="5">Requeijão (+ R$ 5,00)</option><option value="6">Cheddar (+ R$ 6,00)</option></select>
+</div>
+</div>
+<div class="dialog-actions"><div class="qty"><button type="button" id="minus" aria-label="Diminuir quantidade">−</button><output id="quantity">1</output><button type="button" id="plus" aria-label="Aumentar quantidade">+</button></div><button class="cta" type="submit" id="add">Adicionar</button></div>
+</form></dialog>
+<dialog id="preview" aria-labelledby="review-title"><div class="dialog-body"><div class="dialog-title"><h2 id="review-title">Confira seu pedido de teste</h2><button type="button" class="pill" id="close-review" aria-label="Fechar resumo">×</button></div><pre id="message"></pre><a id="share" class="cta" target="_blank" rel="noopener">Abrir no WhatsApp ↗</a></div></dialog>
 <script>
-
-const sabores = [
-  ["Calabresa", "Calabresa fatiada, cebola e muçarela", "Tradicionais", 36, 49],
-  ["Muçarela", "Muçarela, molho de tomate e orégano", "Tradicionais", 34, 46],
-  ["Marguerita", "Muçarela, tomate e manjericão", "Tradicionais", 37, 50],
-  ["Frango com requeijão", "Frango desfiado, muçarela e requeijão cremoso", "Especiais", 42, 56],
-  ["Portuguesa", "Presunto, ovo, cebola e azeitonas", "Especiais", 43, 57],
-  ["Chocolate com banana", "Chocolate ao leite e banana", "Doces", 39, 52]
+const byId = id => document.getElementById(id);
+const money = value => value.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const photo = id => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=650&q=80";
+const pizzas = [
+  {id:"pequena", name:"Pizza Pequena", info:"25 cm · 4 pedaços", price:34, category:"Pizzas", image:photo("1574071318508-1cdbab80d002")},
+  {id:"media", name:"Pizza Média", info:"35 cm · 8 pedaços", price:44, category:"Pizzas", image:photo("1513104890138-7c749659a591")},
+  {id:"grande", name:"Pizza Grande", info:"40 cm · 8 pedaços", price:54, category:"Pizzas", image:photo("1579751626657-72bc17010498")},
+  {id:"gigante", name:"Pizza Gigante", info:"45 cm · 12 pedaços", price:64, category:"Pizzas", image:photo("1574071318508-1cdbab80d002")}
 ];
-const produtos = sabores.flatMap(([n, d, c, media, grande], index) => [
-  {id: index * 2 + 1, n: n + " (Média)", p: media, c, e: "🍕"},
-  {id: index * 2 + 2, n: n + " (Grande)", p: grande, c, e: "🍕"}
-]);
-produtos.push({id: 13, n: "Refrigerante cola 2 L", d: "Garrafa de 2 litros", p: 12, c: "Bebidas", e: "🥤"});
-const cart=new Map(),money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});let categoria="Todos";
-function render() {
-  const categories = ["Todos", ...new Set(produtos.map(product => product.c))];
-  document.getElementById("filters").innerHTML = categories.map(name =>
-    '<button class="filter ' + (name === categoria ? 'active' : '') + '" data-cat="' + name + '">' + name + '</button>'
-  ).join("");
-  const cards = sabores.map(([n, d, c], index) => ({
-    n, d, c, e: "🍕", options: produtos.slice(index * 2, index * 2 + 2)
-  }));
-  const bebida = produtos.at(-1);
-  cards.push({...bebida, options: [bebida]});
-  document.getElementById("grid").innerHTML = cards
-    .filter(card => categoria === "Todos" || card.c === categoria)
-    .map(card => {
-      const buttons = card.options.map((option, index) => {
-        const label = card.options.length === 1 ? "Adicionar" : ["Média", "Grande"][index];
-        return '<button type="button" data-add="' + option.id + '" aria-label="' + card.n + ', ' + label + ', ' + money(option.p) + '">' + label + ' · ' + money(option.p) + '</button>';
-      }).join("");
-      return '<article class="item"><div class="photo" aria-hidden="true">' + card.e +
-        '</div><div class="item-body"><small>' + card.c + '</small><h3>' + card.n +
-        '</h3><p>' + card.d + '</p><div class="sizes">' + buttons + '</div></div></article>';
-    }).join("");
-  renderCart();
-}
-function renderCart(){let total=0,count=0;document.getElementById("cart").innerHTML=[...cart].map(([id,q])=>{const p=produtos.find(x=>x.id===id);total+=p.p*q;count+=q;return '<div class="cartrow"><div><b>'+p.n+'</b><br><small>'+money(p.p*q)+'</small></div><div class="qty"><button aria-label="Diminuir '+p.n+'" data-dec="'+id+'">−</button>'+q+'<button aria-label="Aumentar '+p.n+'" data-inc="'+id+'">+</button></div></div>'}).join("")||'<p class="empty">Seu carrinho está vazio. Adicione produtos para começar.</p>';document.getElementById("total").textContent=money(total);document.getElementById("count").textContent=count}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.cat){categoria=b.dataset.cat;render()}if(b.dataset.add){const id=Number(b.dataset.add);cart.set(id,(cart.get(id)||0)+1);renderCart()}if(b.dataset.inc){const id=Number(b.dataset.inc);cart.set(id,cart.get(id)+1);renderCart()}if(b.dataset.dec){const id=Number(b.dataset.dec),q=cart.get(id)-1;q?cart.set(id,q):cart.delete(id);renderCart()}});
+const products = [...pizzas,
+  {id:"combo", name:"Combo da Vila", info:"Pizza média + refrigerante 600 ml", price:59.9, category:"Combos", image:pizzas[1].image},
+  {id:"cola", name:"Refrigerante cola", info:"Garrafa de 2 litros", price:12, category:"Bebidas", image:""}
+];
+const flavors = ["Muçarela", "Calabresa", "Marguerita", "Portuguesa", "Frango com requeijão", "Chocolate com banana"];
+const flavorOptions = flavors.map(name => '<option>' + name + '</option>').join("");
+byId("flavor").innerHTML = flavorOptions;
+byId("half").innerHTML = '<option value="">Um sabor</option>' + flavorOptions;
 
-document.getElementById("form").onsubmit=e=>{e.preventDefault();if(!cart.size){alert("Adicione ao menos um produto ao carrinho.");return}const val=id=>document.getElementById(id).value.trim();const itens=[...cart].map(([id,q])=>{const p=produtos.find(x=>x.id===id);return "• "+q+"x "+p.n+" — "+money(q*p.p)});const total=[...cart].reduce((s,[id,q])=>s+produtos.find(p=>p.id===id).p*q,0);const msg=["*NOVO PEDIDO — FORNO DA VILA*","",...itens,"","*Subtotal: "+money(total)+"*",val("modalidade")==="Entrega"?"Taxa de entrega: a confirmar":"Retirada no balcão","","*Cliente:* "+val("nome"),"*Telefone:* "+val("telefone"),...(val("modalidade")==="Entrega"?["*Endereço:* "+val("endereco"),"*Bairro:* "+val("bairro"),"*Complemento/referência:* "+(val("referencia")||"Não informado")]:[]),"*Pagamento:* "+val("pagamento"),"*Observações:* "+(val("observacoes")||"Nenhuma"),"","Simulação de pedido."].join("\n");document.getElementById("previewText").textContent=msg;document.getElementById("share").href="https://wa.me/?text="+encodeURIComponent(msg);document.getElementById("copy").textContent="Copiar mensagem";document.getElementById("preview").classList.remove("hidden");document.getElementById("share").focus()};
-document.getElementById("closePreview").onclick=()=>document.getElementById("preview").classList.add("hidden");document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById("previewText").textContent);document.getElementById("copy").textContent="Copiado!"}catch{alert("Selecione e copie o texto do pedido.")}};
-document.getElementById("modalidade").onchange = event => {
-  const entrega = event.target.value === "Entrega";
-  for (const id of ["endereco", "bairro", "referencia"]) {
-    const field = document.getElementById(id);
-    field.parentElement.classList.toggle("hidden", !entrega);
-    field.required = entrega && id !== "referencia";
+let category = "Todos";
+let selected = null;
+let quantity = 1;
+const cart = new Map();
+const searchKey = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+function renderMenu() {
+  const query = searchKey(byId("busca").value.trim());
+  byId("filters").innerHTML = ["Todos","Pizzas","Combos","Bebidas"].map(label =>
+    '<button class="filter" type="button" data-category="' + label + '" aria-pressed="' + (category === label) + '">' + label + '</button>'
+  ).join("");
+  const shown = products.filter(product => {
+    const terms = [product.name, product.info, product.category];
+    if (product.category !== "Bebidas") terms.push(...flavors);
+    return (category === "Todos" || category === product.category) && searchKey(terms.join(" ")).includes(query);
+  });
+  byId("menu").innerHTML = shown.map(product =>
+    '<button class="item" type="button" data-product="' + product.id + '"><span><strong>' + product.name +
+    '</strong><span class="meta" style="display:block">' + product.info + '</span><span class="price">' +
+    (product.category === "Pizzas" ? "A partir de " : "") + money(product.price) + '</span></span>' +
+    (product.image ? '<img src="' + product.image + '" alt="" loading="lazy">' : '') + '</button>'
+  ).join("") || '<p class="empty">Nenhum item encontrado.</p>';
+}
+
+function updateProductPrice() {
+  const crustPrice = selected.category === "Bebidas" ? 0 : Number(byId("crust").value);
+  byId("quantity").textContent = quantity;
+  byId("minus").disabled = quantity === 1;
+  byId("plus").disabled = quantity === 99;
+  byId("add").textContent = "Adicionar · " + money((selected.price + crustPrice) * quantity);
+}
+
+function openProduct(product) {
+  selected = product;
+  quantity = 1;
+  byId("product-form").reset();
+  byId("product-title").textContent = product.name;
+  byId("product-meta").textContent = product.info;
+  const image = byId("product-photo");
+  image.hidden = !product.image;
+  if (product.image) image.src = product.image;
+  byId("options").hidden = product.category === "Bebidas";
+  byId("half-field").hidden = product.id === "pequena";
+  updateProductPrice();
+  byId("details").showModal();
+}
+
+function subtotal() {
+  return [...cart.values()].reduce((sum, line) => sum + line.price * line.quantity, 0);
+}
+
+function renderCart() {
+  const lines = [...cart.values()];
+  const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+  byId("cart").innerHTML = lines.map(line =>
+    '<div class="cartrow"><div><strong>' + line.name + '</strong><small>' + line.description + '</small><b>' + money(line.price * line.quantity) +
+    '</b></div><div class="qty"><button type="button" data-change="-1" data-line="' + line.key + '" aria-label="Diminuir quantidade">−</button>' +
+    line.quantity + '<button type="button" data-change="1" data-line="' + line.key + '" aria-label="Aumentar quantidade">+</button></div></div>'
+  ).join("") || '<p class="empty">Sua sacola está vazia.</p>';
+  byId("total").textContent = money(subtotal());
+  byId("bag").textContent = count ? "Sacola (" + count + ") · " + money(subtotal()) : "Sacola";
+  document.querySelector(".submit").disabled = !count;
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.category) {
+    category = button.dataset.category;
+    renderMenu();
+    byId("filters").querySelector('[aria-pressed="true"]').focus();
+  }
+  if (button.dataset.product) openProduct(products.find(product => product.id === button.dataset.product));
+  if (button.dataset.line) {
+    const line = cart.get(Number(button.dataset.line));
+    line.quantity += Number(button.dataset.change);
+    if (!line.quantity) cart.delete(line.key);
+    renderCart();
+    const sameButton = byId("cart").querySelector('[data-line="' + line.key + '"][data-change="' + button.dataset.change + '"]');
+    (sameButton || byId("bag")).focus();
+  }
+});
+
+byId("busca").addEventListener("input", renderMenu);
+byId("crust").addEventListener("change", updateProductPrice);
+byId("minus").onclick = () => { quantity -= 1; updateProductPrice(); };
+byId("plus").onclick = () => { quantity += 1; updateProductPrice(); };
+byId("close-product").onclick = () => byId("details").close();
+byId("close-review").onclick = () => byId("preview").close();
+let nextKey = 1;
+byId("product-form").onsubmit = event => {
+  event.preventDefault();
+  const isPizza = selected.category !== "Bebidas";
+  const flavor = byId("flavor").value;
+  const half = byId("half").value;
+  const crust = byId("crust");
+  const combo = half && half !== flavor && selected.id !== "pequena" ? flavor + " / " + half : flavor;
+  const description = isPizza ? combo + " · Borda " + crust.selectedOptions[0].textContent.split(" (+")[0].toLowerCase() : selected.info;
+  const price = selected.price + (isPizza ? Number(crust.value) : 0);
+  const existing = [...cart.values()].find(line => line.product === selected.id && line.description === description);
+  if (existing) existing.quantity += quantity;
+  else {
+    const key = nextKey++;
+    cart.set(key, {key, product:selected.id, name:selected.name, description, price, quantity});
+  }
+  renderCart();
+  byId("details").close();
+};
+
+byId("modalidade").onchange = event => {
+  const delivery = event.target.value === "Entrega";
+  for (const id of ["endereco","bairro","referencia"]) {
+    const field = byId(id);
+    field.parentElement.hidden = !delivery;
+    field.required = delivery && id !== "referencia";
   }
 };
-render();
-</script></body></html>
+byId("form").onsubmit = event => {
+  event.preventDefault();
+  if (!cart.size) return;
+  const value = id => byId(id).value.trim();
+  const items = [...cart.values()].map(line => "• " + line.quantity + "× " + line.name + " (" + line.description + ") — " + money(line.price * line.quantity));
+  const delivery = value("modalidade") === "Entrega";
+  const message = ["*Pedido de teste — Forno da Vila*", ...items, "", "*Subtotal:* " + money(subtotal()),
+    "*Modalidade:* " + value("modalidade"),
+    ...(delivery ? ["*Endereço:* " + value("endereco") + " · " + value("bairro"),
+      "*Complemento:* " + (value("referencia") || "—"), "Taxa de entrega a confirmar."] : []),
+    "*Cliente:* " + value("nome"), "*Telefone:* " + value("telefone"), "*Pagamento:* " + value("pagamento"),
+    "*Observações:* " + (value("observacoes") || "—")].join("\n");
+  byId("message").textContent = message;
+  byId("share").href = "https://wa.me/?text=" + encodeURIComponent(message);
+  byId("preview").showModal();
+};
+renderMenu();
+renderCart();
+</script>
+</body>
+</html>
