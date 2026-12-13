@@ -74,7 +74,7 @@ document.getElementById("lead-form").addEventListener("submit", async function(e
    "Cidade/UF: " + payload.city + " - " + payload.state,
    "Valor que gostaria de consultar: " + payload.amount_range, "",
    "Autorizo o contato sobre esta solicitação."
-  ].join("\\n");
+  ].join("\n");
   window.open("https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message), "_blank", "noopener");
   alert("Solicitação registrada. Agora você pode continuar pelo WhatsApp.");
   form.reset();
