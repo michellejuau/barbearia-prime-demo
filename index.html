@@ -2,319 +2,45 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff9f3">
-<title>Forno da Vila | Cardápio digital</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7dce8">
+<meta name="description" content="CredNova: atendimento inicial para quem busca crédito pessoal. Consulte as condições pelo WhatsApp.">
+<title>CredNova | Crédito com atendimento humano</title>
 <style>
-:root{--ink:#2c1d17;--muted:#69584e;--rust:#a33722;--paper:#fff9f3;--line:#ecdcd0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-button,input,select,textarea{font:inherit}
-button,a,input,select,textarea{outline-offset:3px}
-button{cursor:pointer}
-a{color:var(--rust)}
-img{display:block;width:100%;object-fit:cover;background:#eacdb7}
-main{max-width:840px;margin:auto;padding:0 18px 110px}
-.hero{min-height:290px;display:grid;align-content:end;padding:28px max(22px,calc((100vw - 804px)/2));color:white;background:linear-gradient(90deg,#241209ed,#24120940),url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1400&q=85') center/cover,#532b1e}
-.hero h1{font:700 clamp(46px,9vw,82px)/.95 Georgia,serif;margin:8px 0 14px;letter-spacing:-.055em}
-.hero p{margin:0;color:#ffe0cb}
-.intro{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.intro p,.help,.meta,.item p,.empty{color:var(--muted);margin:4px 0}
-.intro strong{font-size:19px}
-.highlight{display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:left;padding:0;border:0;border-radius:20px;overflow:hidden;background:#512719;color:#fff}
-.highlight span{display:grid;align-content:center;gap:6px;padding:22px}
-.highlight strong{font:700 clamp(26px,5vw,44px)/1 Georgia,serif}
-.highlight img{height:100%;min-height:152px}
-.highlight small{color:#ffcfad}
-#cardapio,#pedido{scroll-margin-top:12px}
-.menuhead{margin:34px 0 10px}
-.menuhead h2{margin:0;font:700 34px Georgia,serif}
-.filters{display:flex;gap:8px;margin:14px 0;overflow:auto;padding:4px}
-.filter,.pill,.qty button{border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:9px 13px;white-space:nowrap}
-.filter[aria-pressed=true]{background:#f5dece;border-color:#c97558}
-.item{display:grid;grid-template-columns:minmax(0,1fr) clamp(94px,25vw,134px);gap:16px;width:100%;text-align:left;align-items:center;border:0;border-bottom:1px solid var(--line);padding:17px 0;background:transparent;color:inherit}
-.item img{height:clamp(92px,24vw,126px);border-radius:14px}
-.item strong{font-size:19px}
-.price{display:block;color:var(--rust);font-weight:750;margin-top:6px}
-.checkout-heading{padding-top:22px}.checkout-heading h1{margin:12px 0 0}.checkout{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:32px}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px}
-.panel h2{margin:0 0 14px}
-.cartrow,.total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.cartrow small{display:block;color:var(--muted)}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{min-width:40px;padding:7px}
-.fields{display:grid;gap:8px}
-label{display:block;font-weight:650;margin:5px 0}
-input,select,textarea{width:100%;border:1px solid #d5bdae;border-radius:10px;padding:10px;background:white;color:inherit}
-.cta{display:inline-block;padding:12px 15px;border:0;border-radius:12px;background:var(--rust);color:white;font-weight:750;text-decoration:none}
-.submit{margin-top:12px;width:100%}
-.cta:disabled{opacity:.55}
-.dock{position:fixed;bottom:0;left:0;right:0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:#fffdf9;border-top:1px solid var(--line);z-index:2}
-.dock nav{max-width:804px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.dock nav>a:not(.cta){font-weight:700;text-decoration:none}
-dialog{color:var(--ink);background:white;border:0;border-radius:22px;padding:0;width:min(540px,calc(100% - 24px));max-height:90dvh}
-dialog::backdrop{background:#21110db0}
-.dialog-body{padding:18px}
-.dialog-body h2{margin:0 0 10px}
-.dialog-body img{height:180px;border-radius:14px;margin:12px 0}
-.dialog-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.dialog-actions{position:sticky;bottom:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:12px;border-radius:10px}
-.order-summary{margin-top:18px;padding:14px;border-radius:12px;background:var(--paper)}.order-summary h3{margin:0}.order-summary ul{padding-left:20px;margin:9px 0}.order-summary li{margin-bottom:5px}.order-summary .total{border:0}.hidden,[hidden]{display:none!important}
-@media(max-width:650px){.checkout{grid-template-columns:1fr}.hero{min-height:235px}.intro{padding:18px 0}}
+:root{--pink:#e84d91;--pink2:#f7dce8;--ink:#251a22;--muted:#74636d;--paper:#fffafd;--line:#f0dce6;--dark:#21151d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit}button,input,select{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:850;font-size:23px;letter-spacing:-.8px}.mark{width:39px;height:39px;border-radius:13px;background:var(--pink);color:white;display:grid;place-items:center;font-size:23px;box-shadow:0 8px 22px #e84d9140}.top small{color:var(--muted);font-weight:650}.hero{padding:54px 0 70px;background:radial-gradient(circle at 85% 12%,#f6c8dc 0,transparent 30%),linear-gradient(130deg,#fff7fb,#f9e6ef 65%,#f4d5e3)}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:42px}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #f1c7d9;color:#a52c65;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800}.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-2.8px;margin:20px 0 16px;max-width:650px}.hero h1 span{color:var(--pink)}.lead{font-size:18px;color:#65525e;max-width:570px;margin:0 0 26px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--pink);color:white;text-decoration:none;border:0;border-radius:14px;padding:15px 22px;font-weight:850;box-shadow:0 10px 24px #e84d9135;cursor:pointer}.btn:hover{filter:brightness(.96);transform:translateY(-1px)}.btn.dark{background:var(--dark);box-shadow:none}.micro{font-size:12px;color:var(--muted);margin-top:13px}.visual{background:var(--dark);color:white;border-radius:28px;padding:27px;box-shadow:0 24px 60px #4a243a24;position:relative;overflow:hidden}.visual:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#e84d9130;right:-85px;top:-95px}.visual>*{position:relative;z-index:1}.visual .mini{color:#f5b8d1;font-weight:800;font-size:13px}.visual h2{font-size:29px;line-height:1.12;letter-spacing:-1px;margin:12px 0 24px}.steps{display:grid;gap:14px}.step{display:flex;align-items:center;gap:12px;padding:12px;border-radius:15px;background:#ffffff10}.num{width:34px;height:34px;border-radius:11px;background:var(--pink);display:grid;place-items:center;font-weight:900}.step strong{display:block;font-size:14px}.step small{color:#d4c5ce}.section{padding:68px 0}.section h2{font-size:clamp(30px,4vw,42px);line-height:1.1;letter-spacing:-1.5px;margin:0 0 12px}.sub{color:var(--muted);margin:0 0 28px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:23px}.ico{width:43px;height:43px;border-radius:14px;background:var(--pink2);display:grid;place-items:center;font-size:21px;margin-bottom:16px}.card h3{margin:0 0 7px}.card p{margin:0;color:var(--muted);font-size:14px}.form-section{background:var(--dark);color:white;padding:64px 0}.form-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:42px;align-items:start}.form-section h2{font-size:clamp(32px,4vw,44px);line-height:1.08;letter-spacing:-1.5px;margin:0 0 14px}.form-section p{color:#d4c5ce}.form-card{background:white;color:var(--ink);border-radius:22px;padding:25px}.form-card h3{margin:0 0 5px;font-size:22px}.form-card .sub{font-size:13px;margin-bottom:18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:800;margin:0 0 6px}input,select{width:100%;border:1px solid #e5d5de;border-radius:11px;padding:12px 13px;background:#fff;color:var(--ink)}input:focus,select:focus{outline:3px solid #f7dce8;border-color:var(--pink)}.consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:12px;color:var(--muted)}.consent input{width:17px;height:17px;margin:1px 0;flex:none;accent-color:var(--pink)}.submit{width:100%;font-size:15px}.fine{font-size:11px;color:#8d7b85;margin:10px 0 0}.notice{border-left:3px solid var(--pink);padding:12px 14px;background:#ffffff0d;border-radius:0 12px 12px 0;font-size:13px}.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}.faq article{padding:19px;border:1px solid var(--line);border-radius:16px;background:white}.faq h3{font-size:16px;margin:0 0 6px}.faq p{font-size:14px;color:var(--muted);margin:0}.footer{padding:28px 0 40px;background:#180f15;color:#cbbbc4;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:white}.footer p{max-width:850px}.wa-float{position:fixed;right:18px;bottom:18px;z-index:5;border-radius:999px;padding:13px 17px;background:#20bd70;color:white;text-decoration:none;font-weight:850;box-shadow:0 8px 28px #0003}
+@media(max-width:760px){.hero{padding:38px 0 48px}.hero-grid,.form-grid{grid-template-columns:1fr;gap:28px}.cards{grid-template-columns:1fr}.section{padding:50px 0}.visual{padding:22px}.top small{display:none}.faq{grid-template-columns:1fr}.form-card{padding:19px}.hero h1{letter-spacing:-1.8px}.wrap{width:min(100% - 30px,600px)}}
+@media(max-width:390px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.btn{width:100%}}
 </style>
 </head>
 <body>
-<header hidden class="hero" id="inicio"><h1>Forno da Vila</h1><p>Pizzaria delivery · Caratinga</p></header>
+<header class="wrap top"><a class="brand" href="#"><span class="mark">C</span>CredNova</a><small>Atendimento em todo o Brasil</small></header>
 <main>
-<div id="catalog-view" hidden><section class="intro"><div><strong>Entrega ou retirada</strong><p>Cardápio demonstrativo · preços ilustrativos</p></div></section>
-<button class="highlight" type="button" data-product="combo"><span><small>Combo em destaque</small><strong>Combo da Vila</strong>Pizza média + refrigerante · R$ 59,90</span><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt=""></button>
-<section id="cardapio">
-<div class="menuhead"><h2>Cardápio</h2></div>
-<label for="busca">Buscar no cardápio</label><input id="busca" type="search" placeholder="Ex.: grande ou calabresa">
-<div class="filters" id="filters" aria-label="Categorias"></div>
-<div id="menu"></div>
-</section>
-</div><div id="checkout-view" hidden><div class="checkout-heading"><a href="./#cardapio">← Voltar ao cardápio</a><h1>Minha sacola</h1></div><section class="checkout" id="pedido"><div class="panel"><h2>Itens adicionados</h2><div id="cart"></div><a href="./#cardapio">+ Adicionar mais itens</a><div class="total"><span>Subtotal</span><strong id="total">R$ 0,00</strong></div><p class="help">Taxa de entrega a confirmar.</p></div><div class="panel"><h2>Finalizar pedido</h2><form id="form"><div class="fields"><div class="full"><label for="modalidade">Como você quer receber?</label><select id="modalidade"><option>Entrega</option><option>Retirada</option></select></div><div><label for="nome">Nome *</label><input id="nome" required maxlength="80" autocomplete="name"></div><div><label for="telefone">Telefone *</label><input id="telefone" type="tel" required inputmode="tel" maxlength="20" autocomplete="tel"></div><div class="full"><label for="endereco">Rua e número *</label><input id="endereco" required maxlength="150" autocomplete="street-address"></div><div><label for="bairro">Bairro *</label><input id="bairro" required maxlength="80"></div><div><label for="referencia">Complemento / referência</label><input id="referencia" maxlength="120"></div><div class="full"><label for="pagamento">Forma de pagamento *</label><select id="pagamento" required><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></div><div class="full" id="cash" hidden><label for="troco">Troco para quanto? (opcional)</label><input id="troco" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Ex.: 100,00"><p class="help">Deixe em branco se for pagar o valor exato.</p></div><div class="full"><label for="observacoes">Observações</label><textarea id="observacoes" rows="2" maxlength="300"></textarea></div></div><div class="order-summary"><h3>Resumo do pedido</h3><ul id="selected-items"></ul><p id="payment-summary" class="help"></p><p id="delivery-summary" class="help"></p><div class="total"><span id="final-label">Total dos itens</span><strong id="final-total"></strong></div></div><button class="cta submit" type="submit">Enviar pedido pelo WhatsApp ↗</button><p class="help">O pagamento é combinado com a pizzaria pelo WhatsApp. Você confirma o envio no aplicativo.</p></form></div></section></div>
+<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">✦ Atendimento pelo WhatsApp</span><h1>Seu próximo passo começa com uma <span>boa conversa.</span></h1><p class="lead">Conte o que você está buscando. Nossa equipe faz o primeiro atendimento e orienta você sobre os próximos passos para consultar opções de crédito pessoal.</p><a class="btn" href="#simular">Quero falar com a equipe <span>↗</span></a><p class="micro">Sem compromisso. Não solicitamos senha, código bancário ou pagamento antecipado.</p></div><aside class="visual"><span class="mini">CREDNOVA · ATENDIMENTO</span><h2>Informação clara para você avaliar com tranquilidade.</h2><div class="steps"><div class="step"><span class="num">1</span><div><strong>Conte o que precisa</strong><small>Informe seus dados básicos de contato.</small></div></div><div class="step"><span class="num">2</span><div><strong>Converse com a equipe</strong><small>Tire suas dúvidas pelo WhatsApp.</small></div></div><div class="step"><span class="num">3</span><div><strong>Conheça as condições</strong><small>Avalie as informações antes de decidir.</small></div></div></div></aside></div></section>
+<section class="section wrap"><h2>Atendimento simples, sem complicação.</h2><p class="sub">Você conversa com uma pessoa da equipe e recebe orientações sobre a sua solicitação.</p><div class="cards"><article class="card"><div class="ico">💬</div><h3>Contato direto</h3><p>Atendimento inicial pelo WhatsApp, com espaço para tirar suas dúvidas.</p></article><article class="card"><div class="ico">🔎</div><h3>Informações transparentes</h3><p>Consulte taxas, prazos, custos e condições antes de aceitar qualquer proposta.</p></article><article class="card"><div class="ico">🛡️</div><h3>Decisão consciente</h3><p>Não compartilhe senhas ou códigos. Leia o contrato e confirme quem concede o crédito.</p></article></div></section>
+<section class="form-section" id="simular"><div class="wrap form-grid"><div><span class="eyebrow">Vamos conversar?</span><h2>Comece seu atendimento.</h2><p>Preencha os campos básicos e continue pelo WhatsApp. Seus dados não são armazenados neste site; as informações preenchidas serão incluídas na mensagem que você decidir enviar.</p><div class="notice">A solicitação não representa aprovação de crédito. A análise, eventual concessão, taxas e condições dependem da instituição financeira responsável.</div></div><div class="form-card"><h3>Quero consultar opções</h3><p class="sub">Leva menos de um minuto.</p><form id="lead-form"><div class="fields"><div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" maxlength="80" required placeholder="Como podemos chamar você?"></div><div class="field"><label for="telefone">WhatsApp</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="(00) 00000-0000"></div><div class="field"><label for="cidade">Cidade</label><input id="cidade" name="cidade" maxlength="70" required placeholder="Sua cidade"></div><div class="field"><label for="estado">Estado</label><select id="estado" name="estado" required><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div><div class="field full"><label for="valor">Qual valor gostaria de consultar?</label><select id="valor" name="valor" required><option value="">Selecione uma faixa</option><option>Até R$ 1.000</option><option>De R$ 1.000 a R$ 3.000</option><option>De R$ 3.000 a R$ 5.000</option><option>De R$ 5.000 a R$ 10.000</option><option>Acima de R$ 10.000</option><option>Quero orientação antes</option></select></div></div><label class="consent"><input type="checkbox" id="consent" required><span>Autorizo o envio destas informações para o WhatsApp da equipe CredNova para receber retorno sobre esta solicitação. Sei que posso não continuar o atendimento.</span></label><button class="btn submit" type="submit">Continuar pelo WhatsApp ↗</button><p class="fine">Não informe CPF, dados bancários, senhas ou códigos neste formulário.</p></form></div></div></section>
+<section class="section wrap"><h2>Antes de seguir, é bom saber.</h2><p class="sub">Algumas respostas importantes sobre a consulta.</p><div class="faq"><article><h3>O crédito é garantido?</h3><p>Não. Toda proposta depende de análise e aprovação da instituição financeira responsável.</p></article><article><h3>Preciso pagar para liberar?</h3><p>Não faça depósitos ou pagamentos antecipados para liberar empréstimo. Desconfie de pedidos desse tipo.</p></article><article><h3>Quais são as taxas e os prazos?</h3><p>Variam conforme a instituição, análise e proposta. Solicite o CET e leia todas as condições antes de contratar.</p></article><article><h3>Quem concede o empréstimo?</h3><p>A CredNova realiza o atendimento inicial. A instituição financeira responsável pela oferta deve ser identificada antes de qualquer contratação.</p></article></div></section>
 </main>
-<div class="dock" hidden><nav aria-label="Navegação"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a class="cta" href="?tela=sacola" target="_blank" rel="noopener" id="bag">Sacola</a></nav></div>
-<dialog id="details" aria-labelledby="product-title">
-<form id="product-form">
-<div class="dialog-body">
-<div class="dialog-title"><h2 id="product-title"></h2><button type="button" class="pill" id="close-product" aria-label="Fechar detalhes">×</button></div>
-<img id="product-photo" alt="">
-<p class="meta" id="product-meta"></p>
-<div id="options">
-<label for="flavor">Sabor</label><select id="flavor" required></select>
-<div id="half-field"><label for="half">Segundo sabor (opcional)</label><select id="half"></select></div>
-<label for="crust">Borda</label><select id="crust"><option value="0">Tradicional</option><option value="5">Requeijão (+ R$ 5,00)</option><option value="6">Cheddar (+ R$ 6,00)</option></select>
-</div>
-</div>
-<div class="dialog-actions"><div class="qty"><button type="button" id="minus" aria-label="Diminuir quantidade">−</button><output id="quantity">1</output><button type="button" id="plus" aria-label="Aumentar quantidade">+</button></div><button class="cta" type="submit" id="add">Adicionar</button></div>
-</form></dialog>
+<footer class="footer"><div class="wrap"><div class="footer-row"><strong>CredNova</strong><span>Atendimento inicial pelo WhatsApp · Brasil</span></div><p>Este site não é banco e não concede crédito diretamente. A análise e eventual concessão são realizadas pela instituição financeira responsável, conforme seus critérios. A aprovação não é garantida. Consulte previamente o Custo Efetivo Total (CET), juros, tarifas, prazo e valor total a pagar. Nunca realize pagamento antecipado para liberação de empréstimo.</p><p>Antes da divulgação pública, identifique no site a razão social e os canais oficiais da empresa responsável pelo atendimento e da instituição financeira parceira, quando aplicável. © 2026 CredNova.</p></div></footer>
+<a class="wa-float" href="https://wa.me/5531998987897?text=Ol%C3%A1%2C%20quero%20informa%C3%A7%C3%B5es%20sobre%20cr%C3%A9dito." target="_blank" rel="noopener">WhatsApp ↗</a>
 <script>
-const whatsappLoja = "5531998987897";
-const byId = id => document.getElementById(id);
-const money = value => value.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
-const photo = id => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=650&q=80";
-const pizzas = [
-  {id:"pequena", name:"Pizza Pequena", info:"25 cm · 4 pedaços", price:34, category:"Pizzas", image:photo("1574071318508-1cdbab80d002")},
-  {id:"media", name:"Pizza Média", info:"35 cm · 8 pedaços", price:44, category:"Pizzas", image:photo("1513104890138-7c749659a591")},
-  {id:"grande", name:"Pizza Grande", info:"40 cm · 8 pedaços", price:54, category:"Pizzas", image:photo("1579751626657-72bc17010498")},
-  {id:"gigante", name:"Pizza Gigante", info:"45 cm · 12 pedaços", price:64, category:"Pizzas", image:photo("1574071318508-1cdbab80d002")}
-];
-const products = [...pizzas,
-  {id:"combo", name:"Combo da Vila", info:"Pizza média + refrigerante 600 ml", price:59.9, category:"Combos", image:pizzas[1].image},
-  {id:"cola", name:"Refrigerante cola", info:"Garrafa de 2 litros", price:12, category:"Bebidas", image:""}
-];
-const flavors = ["Muçarela", "Calabresa", "Marguerita", "Portuguesa", "Frango com requeijão", "Chocolate com banana"];
-const flavorOptions = flavors.map(name => '<option>' + name + '</option>').join("");
-byId("flavor").innerHTML = flavorOptions;
-byId("half").innerHTML = '<option value="">Um sabor</option>' + flavorOptions;
-
-let category = "Todos";
-let selected = null;
-let quantity = 1;
-const cart = new Map();
-const storageKey = "forno-da-vila-sacola";
-const checkoutView = new URLSearchParams(window.location.search).get("tela") === "sacola";
-byId("checkout-view").hidden = !checkoutView;
-byId("catalog-view").hidden = checkoutView;
-document.querySelector(".hero").hidden = checkoutView;
-document.querySelector(".dock").hidden = checkoutView;
-if (checkoutView) document.title = "Minha sacola | Forno da Vila";
-
-function loadCart() {
-  try {
-    const lines = JSON.parse(localStorage.getItem(storageKey) || "[]");
-    cart.clear();
-    for (const line of lines) cart.set(line.key, line);
-  } catch {
-    // Keep the current cart if storage is unavailable.
-  }
-}
-
-function saveCart() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify([...cart.values()]));
-  } catch {
-    // Keep the current cart if storage is unavailable.
-  }
-}
-const searchKey = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-
-function renderMenu() {
-  const query = searchKey(byId("busca").value.trim());
-  byId("filters").innerHTML = ["Todos","Pizzas","Combos","Bebidas"].map(label =>
-    '<button class="filter" type="button" data-category="' + label + '" aria-pressed="' + (category === label) + '">' + label + '</button>'
-  ).join("");
-  const shown = products.filter(product => {
-    const terms = [product.name, product.info, product.category];
-    if (product.category !== "Bebidas") terms.push(...flavors);
-    return (category === "Todos" || category === product.category) && searchKey(terms.join(" ")).includes(query);
-  });
-  byId("menu").innerHTML = shown.map(product =>
-    '<button class="item" type="button" data-product="' + product.id + '"><span><strong>' + product.name +
-    '</strong><span class="meta" style="display:block">' + product.info + '</span><span class="price">' +
-    (product.category === "Pizzas" ? "A partir de " : "") + money(product.price) + '</span></span>' +
-    (product.image ? '<img src="' + product.image + '" alt="" loading="lazy">' : '') + '</button>'
-  ).join("") || '<p class="empty">Nenhum item encontrado.</p>';
-}
-
-function updateProductPrice() {
-  const crustPrice = selected.category === "Bebidas" ? 0 : Number(byId("crust").value);
-  byId("quantity").textContent = quantity;
-  byId("minus").disabled = quantity === 1;
-  byId("plus").disabled = quantity === 99;
-  byId("add").textContent = "Adicionar · " + money((selected.price + crustPrice) * quantity);
-}
-
-function openProduct(product) {
-  selected = product;
-  quantity = 1;
-  byId("product-form").reset();
-  byId("product-title").textContent = product.name;
-  byId("product-meta").textContent = product.info;
-  const image = byId("product-photo");
-  image.hidden = !product.image;
-  if (product.image) image.src = product.image;
-  byId("options").hidden = product.category === "Bebidas";
-  byId("half-field").hidden = product.id === "pequena";
-  updateProductPrice();
-  byId("details").showModal();
-}
-
-function subtotal() {
-  return [...cart.values()].reduce((sum, line) => sum + line.price * line.quantity, 0);
-}
-
-function renderCart() {
-  const lines = [...cart.values()];
-  const count = lines.reduce((sum, line) => sum + line.quantity, 0);
-  byId("cart").innerHTML = lines.map(line =>
-    '<div class="cartrow"><div><strong>' + line.name + '</strong><small>' + line.description + '</small><b>' + money(line.price * line.quantity) +
-    '</b></div><div class="qty"><button type="button" data-change="-1" data-line="' + line.key + '" aria-label="Diminuir quantidade">−</button>' +
-    line.quantity + '<button type="button" data-change="1" data-line="' + line.key + '" aria-label="Aumentar quantidade">+</button></div></div>'
-  ).join("") || '<p class="empty">Sua sacola está vazia.</p>';
-  byId("total").textContent = money(subtotal());
-  byId("bag").textContent = count ? "Sacola (" + count + ") · " + money(subtotal()) : "Sacola";
-  document.querySelector(".submit").disabled = !count;
-  renderOrderSummary();
-}
-
-document.addEventListener("click", event => {
-  const button = event.target.closest("button");
-  if (!button) return;
-  if (button.dataset.category) {
-    category = button.dataset.category;
-    renderMenu();
-    byId("filters").querySelector('[aria-pressed="true"]').focus();
-  }
-  if (button.dataset.product) openProduct(products.find(product => product.id === button.dataset.product));
-  if (button.dataset.line) {
-    const line = cart.get(Number(button.dataset.line));
-    line.quantity += Number(button.dataset.change);
-    if (!line.quantity) cart.delete(line.key);
-    saveCart();
-    renderCart();
-    const sameButton = byId("cart").querySelector('[data-line="' + line.key + '"][data-change="' + button.dataset.change + '"]');
-    (sameButton || byId("bag")).focus();
-  }
+const whatsapp = "5531998987897";
+document.getElementById("lead-form").addEventListener("submit", function(event) {
+ event.preventDefault();
+ if (!document.getElementById("consent").checked) return;
+ const value = id => document.getElementById(id).value.trim();
+ const message = [
+  "Olá! Quero iniciar um atendimento pela CredNova.",
+  "",
+  "Nome: " + value("nome"),
+  "WhatsApp: " + value("telefone"),
+  "Cidade/UF: " + value("cidade") + " - " + value("estado"),
+  "Valor que gostaria de consultar: " + value("valor"),
+  "",
+  "Autorizo o contato sobre esta solicitação."
+ ].join("\n");
+ window.open("https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message), "_blank", "noopener");
 });
-
-byId("busca").addEventListener("input", renderMenu);
-byId("crust").addEventListener("change", updateProductPrice);
-byId("minus").onclick = () => { quantity -= 1; updateProductPrice(); };
-byId("plus").onclick = () => { quantity += 1; updateProductPrice(); };
-byId("close-product").onclick = () => byId("details").close();
-byId("product-form").onsubmit = event => {
-  event.preventDefault();
-  const isPizza = selected.category !== "Bebidas";
-  const flavor = byId("flavor").value;
-  const half = byId("half").value;
-  const crust = byId("crust");
-  const combo = half && half !== flavor && selected.id !== "pequena" ? flavor + " / " + half : flavor;
-  const description = isPizza ? combo + " · Borda " + crust.selectedOptions[0].textContent.split(" (+")[0].toLowerCase() : selected.info;
-  const price = selected.price + (isPizza ? Number(crust.value) : 0);
-  const existing = [...cart.values()].find(line => line.product === selected.id && line.description === description);
-  if (existing) existing.quantity += quantity;
-  else {
-    const key = Math.max(0, ...cart.keys()) + 1;
-    cart.set(key, {key, product:selected.id, name:selected.name, description, price, quantity});
-  }
-  saveCart();
-  renderCart();
-  byId("details").close();
-};
-
-function renderOrderSummary() {
-  const list = byId("selected-items");
-  list.replaceChildren();
-  for (const line of cart.values()) {
-    const item = document.createElement("li");
-    item.textContent = line.quantity + "× " + line.name + " (" + line.description + ") · " + money(line.price * line.quantity);
-    list.append(item);
-  }
-  if (!cart.size) {
-    const item = document.createElement("li");
-    item.textContent = "Nenhum item selecionado.";
-    list.append(item);
-  }
-  const delivery = byId("modalidade").value === "Entrega";
-  const payment = byId("pagamento").value;
-  const cash = payment === "Dinheiro";
-  const change = byId("troco");
-  byId("cash").hidden = !cash;
-  change.disabled = !cash;
-  change.min = Math.max(0.01, subtotal()).toFixed(2);
-  byId("delivery-summary").textContent = delivery ? "Entrega · taxa a confirmar pela pizzaria" : "Retirada · sem taxa de entrega";
-  byId("payment-summary").textContent = "Pagamento: " + (payment || "selecione uma forma") +
-    (cash && change.value ? " · Troco para " + money(change.valueAsNumber) : "");
-  byId("final-label").textContent = delivery ? "Total dos itens" : "Total a pagar";
-  byId("final-total").textContent = money(subtotal());
-}
-byId("pagamento").addEventListener("change", renderOrderSummary);
-byId("troco").addEventListener("input", renderOrderSummary);
-
-byId("modalidade").onchange = event => {
-  const delivery = event.target.value === "Entrega";
-  for (const id of ["endereco","bairro","referencia"]) {
-    const field = byId(id);
-    field.parentElement.hidden = !delivery;
-    field.required = delivery && id !== "referencia";
-  }
-  renderOrderSummary();
-};
-byId("form").onsubmit = event => {
-  event.preventDefault();
-  if (!cart.size) return;
-  const value = id => byId(id).value.trim();
-  const items = [...cart.values()].map(line => "• " + line.quantity + "× " + line.name + " (" + line.description + ") — " + money(line.price * line.quantity));
-  const delivery = value("modalidade") === "Entrega";
-  const message = ["*Pedido de teste — Forno da Vila*", ...items, "", (delivery ? "*Total dos itens:* " : "*Total a pagar:* ") + money(subtotal()),
-    "*Modalidade:* " + value("modalidade"),
-    ...(delivery ? ["*Endereço:* " + value("endereco") + " · " + value("bairro"),
-      "*Complemento:* " + (value("referencia") || "—"), "Taxa de entrega a confirmar."] : []),
-    "*Cliente:* " + value("nome"), "*Telefone:* " + value("telefone"), "*Pagamento:* " + value("pagamento"),
-    ...(value("pagamento") === "Dinheiro" ? ["*Troco:* " + (value("troco") ? "para " + money(byId("troco").valueAsNumber) : "sem troco")] : []),
-    "*Observações:* " + (value("observacoes") || "—")].join("\n");
-  window.location.href = "https://wa.me/" + whatsappLoja + "?text=" + encodeURIComponent(message);
-};
-loadCart();
-window.addEventListener("storage", event => {
-  if (event.key === storageKey || event.key === null) {
-    loadCart();
-    renderCart();
-  }
-});
-window.addEventListener("pageshow", event => {
-  if (event.persisted) {
-    loadCart();
-    renderCart();
-  }
-});
-if (!checkoutView) renderMenu();
-renderCart();
 </script>
 </body>
 </html>
